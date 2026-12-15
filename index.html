@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>겨울방학 로드맵</title>
+  <meta name="description" content="질문에 하나씩 답하다 보면 겨울방학 계획이 완성되는 로드맵 플래너">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-32 -32 64 64'%3E%3Cg fill='none' stroke='%232B3A55' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M0 -28V28M-24 -14L24 14M-24 14L24 -14'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="-32 -32 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M0 0V-28M-8-23L0-16L8-23"/><path transform="rotate(60)" d="M0 0V-28M-8-23L0-16L8-23"/><path transform="rotate(120)" d="M0 0V-28M-8-23L0-16L8-23"/><path transform="rotate(180)" d="M0 0V-28M-8-23L0-16L8-23"/><path transform="rotate(240)" d="M0 0V-28M-8-23L0-16L8-23"/><path transform="rotate(300)" d="M0 0V-28M-8-23L0-16L8-23"/></g></svg>
+      <span><b>WINTER BREAK</b> ROADMAP</span>
+    </div>
+    <div class="progress" aria-label="진행률">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <span id="progress-text">0%</span>
+    </div>
+    <span class="save-state" id="save-state" aria-live="polite"></span>
+    <button type="button" class="btn btn-ghost btn-sm menu-btn" data-action="toggle-menu" aria-label="메뉴">메뉴</button>
+    <div class="tools" id="tools">
+      <button type="button" class="btn btn-ghost btn-sm" data-action="print-page">이 페이지 인쇄</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="print-all">전체 인쇄</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="export">백업</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-action="import">불러오기</button>
+      <button type="button" class="btn btn-ghost btn-sm danger" data-action="reset">처음부터</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="side no-print" id="nav" aria-label="로드맵 단계"></nav>
+    <main id="screen"></main>
+  </div>
+
+  <div id="print-root"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" hidden>
+
+  <noscript><p style="padding:24px">이 앱은 JavaScript가 켜져 있어야 동작해요.</p></noscript>
+
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/steps.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
